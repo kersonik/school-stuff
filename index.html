@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Škola | skola.kersonik.me</title>
+    <style>
+        :root {
+            --bg: #090d13;
+            --panel: #111622;
+            --border: #232c3d;
+            --border-hover: #3b82f6;
+            --accent: #60a5fa;
+            --text: #c9d1d9;
+            --text-bright: #ffffff;
+            --text-dim: #768390;
+            --badge-bg: #171f2e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 2.5rem 1rem;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            letter-spacing: 1.5px;
+            color: var(--text-bright);
+        }
+
+        .domain-tag {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        .intro {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            font-size: 0.875rem;
+            color: var(--text);
+        }
+
+        .section-header {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-header::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 1rem;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.9rem;
+            transition: border-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-title {
+            color: var(--text-bright);
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            padding: 2px 7px;
+            border-radius: 4px;
+            background: var(--badge-bg);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            color: var(--accent);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .card-desc {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+        }
+
+        .card-path {
+            font-size: 0.78rem;
+            color: var(--text);
+            background: var(--badge-bg);
+            border: 1px solid var(--border);
+            padding: 2px 6px;
+            border-radius: 4px;
+            width: fit-content;
+        }
+
+        footer {
+            margin-top: auto;
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            color: var(--text-dim);
+        }
+
+        footer a {
+            color: var(--text-dim);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SKOLA</h1>
+            <span class="domain-tag">skola.kersonik.me</span>
+        </header>
+
+        <div class="intro">
+            Centrální rozcestník pro školní webové úkoly a drobné projekty. Každý projekt je umístěn ve vlastní podsložce.
+        </div>
+
+        <section>
+            <div class="section-header">Podprojekty</div>
+            <div class="grid">
+                <a class="card" href="/coc/">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-title">CoC Kalkulačka</span>
+                            <span class="badge">PVY - TS</span>
+                        </div>
+                        <p class="card-desc" style="margin-top: 0.6rem;">
+                            Výpočet vážené spolehlivosti hráčů v Clash of Clans (CW, CWL, Raid Weekend, Clan Games).
+                        </p>
+                    </div>
+                    <code class="card-path">/coc/</code>
+                </a>
+
+                <!-- Šablona další karty 1 – stačí odkomentovat a upravit
+                <a class="card" href="/ukol-2/">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-title">Název úkolu</span>
+                            <span class="badge">PVY - TS</span>
+                        </div>
+                        <p class="card-desc" style="margin-top: 0.6rem;">
+                            Krátký popis školního úkolu nebo projektu.
+                        </p>
+                    </div>
+                    <code class="card-path">/ukol-2/</code>
+                </a>
+                -->
+
+                <!-- Šablona další karty 2 – stačí odkomentovat a upravit
+                <a class="card" href="/ukol-3/">
+                    <div>
+                        <div class="card-top">
+                            <span class="card-title">Název úkolu</span>
+                            <span class="badge">PVY - HTML</span>
+                        </div>
+                        <p class="card-desc" style="margin-top: 0.6rem;">
+                            Krátký popis školního úkolu nebo projektu.
+                        </p>
+                    </div>
+                    <code class="card-path">/ukol-3/</code>
+                </a>
+                -->
+            </div>
+        </section>
+
+        <footer>
+            <span>/var/www/skola</span>
+            <a href="https://kersonik.me">kersonik.me</a>
+        </footer>
+    </div>
+</body>
+</html>

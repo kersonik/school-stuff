@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoC kalkulačka – aplikace v TypeScriptu</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: #f8fafc;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2.5rem;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    h2 {
+      margin: 0 0 1.25rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .page {
+      margin: 0 auto;
+      max-width: 1180px;
+      padding: 2.75rem 1.5rem 70px;
+    }
+
+    .intro {
+      margin-bottom: 1.75rem;
+    }
+
+    .intro-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #1d4ed8;
+    }
+
+    .back-link {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.5rem;
+      background-color: #ffffff;
+    }
+
+    .back-link:hover {
+      background-color: #f1f5f9;
+    }
+
+    .intro > p:last-child {
+      margin: 0;
+      font-size: 1rem;
+      color: #475569;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 350px minmax(0, 1fr);
+      align-items: start;
+      gap: 1.25rem;
+    }
+
+    .panel {
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      background-color: #ffffff;
+      padding: 1.75rem;
+      box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.05);
+    }
+
+    form {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      border-radius: 0.5rem;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      padding: 0.625rem 0.75rem;
+      color: #0f172a;
+    }
+
+    input, select {
+      margin-bottom: 0.5rem;
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+    }
+
+    input:focus-visible, select:focus-visible, button:focus-visible {
+      outline: 3px solid #bfdbfe;
+      outline-offset: 2px;
+    }
+
+    .button {
+      cursor: pointer;
+      border-radius: 0.5rem;
+      border: 0;
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+    }
+
+    .primary {
+      margin-top: 0.25rem;
+      width: 100%;
+      background-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .primary:hover {
+      background-color: #1e40af;
+    }
+
+    .secondary {
+      white-space: nowrap;
+      background-color: #f1f5f9;
+      color: #334155;
+    }
+
+    .secondary:hover {
+      background-color: #e2e8f0;
+    }
+
+    .status {
+      margin: 1.25rem 0 0;
+      min-height: 2.75rem;
+      border-radius: 0.5rem;
+      background-color: #eff6ff;
+      padding: 0.75rem;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: #1e40af;
+      white-space: pre-line;
+    }
+
+    .status.is-success {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+
+    .status.is-warning {
+      background-color: #fffbeb;
+      color: #92400e;
+    }
+
+    .reference {
+      margin-top: 1.75rem;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1.25rem;
+    }
+
+    dl {
+      margin: 0;
+    }
+
+    dl > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 1px solid #f1f5f9;
+      padding: 0.5rem 0;
+      font-size: 0.875rem;
+    }
+
+    dt {
+      font-weight: 600;
+    }
+
+    dd {
+      margin: 0;
+      text-align: right;
+      color: #475569;
+    }
+
+    .results-toolbar {
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .results-toolbar h2 {
+      margin-bottom: 0.25rem;
+    }
+
+    .counter {
+      margin: 0;
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 0.625rem;
+    }
+
+    .sort-control {
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .sort-control label {
+      margin-bottom: 0;
+      font-size: 0.75rem;
+      color: #64748b;
+    }
+
+    .sort-control select {
+      margin-bottom: 0;
+      padding: 0.5rem 0.625rem;
+      font-size: 0.875rem;
+    }
+
+    .empty-state {
+      margin: 0;
+      border-radius: 0.75rem;
+      background-color: #f8fafc;
+      padding: 4rem 0.75rem;
+      text-align: center;
+      color: #64748b;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      text-align: left;
+      font-size: 0.75rem;
+      letter-spacing: 0.025em;
+      color: #64748b;
+    }
+
+    th, td {
+      white-space: nowrap;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0.75rem 0.625rem;
+    }
+
+    td:nth-child(2) {
+      font-weight: 600;
+    }
+
+    td:nth-child(8) {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #1e40af;
+    }
+
+    tbody tr:hover {
+      background-color: #eff6ff;
+    }
+
+    .stav-spolehlivy {
+      color: #00ff00;
+      font-weight: 600;
+    }
+
+    .stav-sledovat {
+      color: #0000ff;
+      font-weight: 600;
+    }
+
+    .stav-rizikovy,
+    .stav-neaktivni {
+      color: #ff0000;
+      font-weight: 600;
+    }
+
+    .footnote {
+      margin: 1.5rem 0 0;
+      font-size: 0.75rem;
+      line-height: 1.6;
+      color: #64748b;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      h1 {
+        font-size: 2rem;
+      }
+      .page {
+        padding: 1.5rem 0.75rem 2.75rem;
+      }
+      .panel {
+        padding: 1.25rem;
+      }
+      .results-toolbar {
+        gap: 1rem;
+      }
+    }
+  </style>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <div class="intro-top">
+        <p class="eyebrow">TypeScript • PVY</p>
+        <a href="/" class="back-link">← Rozcestník</a>
+      </div>
+      <h1>CoC kalkulačka</h1>
+      <p>Vypočítejte váženou spolehlivost hráčů v Clash of Clans a porovnejte výsledky v tabulce.</p>
+    </header>
+
+    <div class="layout">
+      <section class="panel input-panel" aria-labelledby="form-heading">
+        <h2 id="form-heading">Nový záznam</h2>
+        <form id="coc-form">
+          <div>
+            <label for="jmeno">Jméno / tag hráče</label>
+            <input id="jmeno" name="jmeno" type="text" maxlength="60" placeholder="Např. Karel (#2PP)" required autofocus>
+          </div>
+
+          <div>
+            <label for="role">Role v klanu</label>
+            <select id="role" name="role">
+              <option value="Member">Member</option>
+              <option value="Elder">Elder</option>
+              <option value="Co-Leader">Co-Leader</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div>
+              <label for="cw-odehrane">CW odehrané</label>
+              <input id="cw-odehrane" name="cw-odehrane" type="number" min="0" step="1" value="2" required>
+            </div>
+            <div>
+              <label for="cw-celkem">CW celkem</label>
+              <input id="cw-celkem" name="cw-celkem" type="number" min="0" step="1" value="2" required>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div>
+              <label for="cwl-odehrane">CWL odehrané</label>
+              <input id="cwl-odehrane" name="cwl-odehrane" type="number" min="0" max="7" step="1" value="7" required>
+            </div>
+            <div>
+              <label for="cwl-nasazene">CWL nasazené</label>
+              <input id="cwl-nasazene" name="cwl-nasazene" type="number" min="0" max="7" step="1" value="7" required>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div>
+              <label for="raidy">Raidy (0–6)</label>
+              <input id="raidy" name="raidy" type="number" min="0" max="6" step="1" value="6" required>
+            </div>
+            <div>
+              <label for="clan-games">Clan Games (0–4000)</label>
+              <input id="clan-games" name="clan-games" type="number" min="0" max="4000" step="50" value="4000" required>
+            </div>
+          </div>
+
+          <button type="submit" class="button primary">Vypočítat a přidat</button>
+        </form>
+
+        <p id="stav" class="status" role="status" aria-live="polite">Zadejte údaje prvního hráče.</p>
+
+        <div class="reference">
+          <h3>Požadavky podle role</h3>
+          <dl>
+            <div><dt>Member</dt><dd>85 % a více</dd></div>
+            <div><dt>Elder</dt><dd>90 % a více</dd></div>
+            <div><dt>Co-Leader</dt><dd>95 % a více</dd></div>
+            <div><dt>Váhy kategorií</dt><dd>CW 30 / CWL 30 / Raid 20 / CG 20 %</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="panel results-panel" aria-labelledby="results-heading">
+        <div class="results-toolbar">
+          <div>
+            <h2 id="results-heading">Uložené výsledky</h2>
+            <p id="pocet" class="counter">0 záznamů</p>
+          </div>
+          <div class="actions">
+            <div class="sort-control">
+              <label for="razeni">Seřadit podle</label>
+              <select id="razeni">
+                <option value="skore-sestupne">Skóre ↓</option>
+                <option value="skore-vzestupne">Skóre ↑</option>
+                <option value="jmeno">Jméno A–Z</option>
+              </select>
+            </div>
+            <button id="vymazat" type="button" class="button secondary">Vymazat vše</button>
+          </div>
+        </div>
+
+        <p id="prazdne" class="empty-state">Zatím nejsou uloženy žádné výsledky.</p>
+        <div class="table-scroll">
+          <table id="tabulka">
+            <thead>
+              <tr>
+                <th>Pořadí</th>
+                <th>Hráč</th>
+                <th>Role</th>
+                <th>CW</th>
+                <th>CWL</th>
+                <th>Raidy</th>
+                <th>CG</th>
+                <th>Skóre</th>
+                <th>Stav</th>
+              </tr>
+            </thead>
+            <tbody id="radky"></tbody>
+          </table>
+        </div>
+        <p class="footnote">Údaje se uchovávají pouze v paměti této otevřené stránky. Po obnovení se ztratí.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
